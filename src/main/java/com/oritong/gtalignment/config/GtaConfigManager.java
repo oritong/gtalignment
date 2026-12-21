@@ -24,6 +24,13 @@ public final class GtaConfigManager {
         config.save();
     }
 
+    public static JsonConfig<GtaConfig> holder() {
+        if (config == null) {
+            init();
+        }
+        return config;
+    }
+
     public static GtaConfig get() {
         if (config == null) {
             init();
