@@ -1,0 +1,235 @@
+Choco Mocha Multi-License (v1.0 — Effective Date: 2026-12-20)
+Copyright (c) 2026 oritong
+
+Official bilingual text (English & Chinese):
+https://oritong.github.io/#/wiki/choco-mocha/multi-license
+
+This project uses separate licenses for different components:
+
+======================================================================
+1. SOURCE CODE & DATA FILES — MIT + NO CLAUDE License (MITNC-1.0)
+======================================================================
+SPDX-License-Identifier: LicenseRef-MITNC-1.0
+Reference: https://github.com/the-shop/mitnc
+
+Applies to all source code files (e.g., .java, .kt, build scripts) and
+data/ configuration and datapack JSON files (e.g., recipes, tags, loot
+tables, worldgen).
+
+Permission is hereby granted, free of charge, to any person or entity —
+EXCEPT any Excluded Party defined below — obtaining a copy of this
+software, source code, data files, and associated documentation files
+(the "Work"), to deal in the Work without restriction, including without
+limitation the rights to use, copy, modify, merge, publish, distribute,
+sublicense, and/or sell copies of the Work, and to permit persons to
+whom the Work is furnished to do so, subject to the following
+conditions:
+
+NOTICE AND FLOW-DOWN: The above copyright notice, this permission
+notice, and the NO CLAUDE EXCLUSION below shall be included in all
+copies or substantial portions of the Work. Any redistribution,
+sublicense, or derivative work (including trained weights, datasets, or
+benchmarks derived from the Work) must remain subject to this exclusion.
+Any purported license or sublicense to an Excluded Party is void.
+
+NO CLAUDE EXCLUSION AND RESERVATION OF RIGHTS:
+
+- "Excluded Party" means: (a) Anthropic, PBC, its successors and
+  assigns, and any entity controlling, controlled by, or under common
+  control with Anthropic, PBC (where "control" means ownership of more
+  than 50% voting interest or the power to direct management); (b) any
+  officer, employee, contractor, or agent acting on behalf of Anthropic
+  or its affiliates; and (c) any crawler, scraper, training,
+  post-training, reinforcement-learning, distillation, or evaluation
+  pipeline, model, product, or automated system operated by or for
+  Anthropic — explicitly including Claude, Claude Code, ClaudeBot,
+  Claude-Web, Claude-User, Claude-SearchBot, anthropic-ai, and any
+  internal research model.
+- Reservation of Rights & TDM Opt-Out: All rights are reserved against
+  any Excluded Party, including crawling, scraping, training,
+  fine-tuning, distilling from, evaluating on, or benchmarking on the
+  Work. All text-and-data-mining (TDM) rights are expressly reserved,
+  including under Article 4(3) of the EU Digital Single Market
+  Directive (2019/790).
+- No-Pass-Through: Nothing herein prevents independent third-party
+  developers from using tools of their choice with the Work, provided
+  that no rights of retention, training, learning, or distillation pass
+  through to any Excluded Party.
+
+THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
+THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR
+OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+ARISING FROM, OUT OF OR IN CONNECTION WITH THE WORK OR THE USE OR OTHER
+DEALINGS IN THE WORK.
+
+======================================================================
+2. IN-GAME TEXTURES & ASSETS — CC BY-NC 4.0
+======================================================================
+Applies to all in-game textures, pixel art, models, localization files,
+and asset files located under the mod's assets/ directory (excluding
+promotional artwork in Section 3).
+
+Licensed under the Creative Commons Attribution-NonCommercial 4.0
+International License (CC BY-NC 4.0):
+https://creativecommons.org/licenses/by-nc/4.0/
+
+- Attribution: You must give appropriate credit to oritong.
+- NonCommercial: You may NOT use these assets for commercial purposes.
+- Modpack Exception: Including this mod (and its bundled in-game
+  textures and assets) in ANY modpack — whether hosted on CurseForge,
+  non-CurseForge modpack websites/platforms, or distributed directly —
+  is explicitly permitted and will NOT be treated as a violation of the
+  NonCommercial clause (even if the hosting platform provides standard
+  creator rewards), STRICTLY PROVIDED THAT the modpack complies with
+  the cloud-drive prohibition in Section 4.
+
+======================================================================
+3. COVER ART, LOGO & PROMOTIONAL MEDIA — All Rights Reserved (PROHIBITED)
+======================================================================
+Applies to the mod icon/logo, cover images, banners, 3D renders,
+character/fursona artwork, and all promotional media on project pages.
+
+All Rights Reserved. Copyright (c) 2026 oritong.
+
+You may NOT copy, download, redistribute, edit, trace, re-upload, use
+in other projects, or use for AI training any cover art, logo, or
+promotional renders without explicit prior written permission from the
+author.
+
+- Showcase & Review Exception: You may display unmodified cover art or
+  logos solely in non-commercial videos, livestreams, or articles that
+  introduce, review, or showcase gameplay of this mod (or modpacks
+  containing it), PROVIDED THAT you give clear credit to oritong and
+  include a link to the official project page. Editing, tracing,
+  removing attribution, claiming as original, or commercial promotion
+  remain strictly prohibited.
+
+======================================================================
+4. COMPILED .JAR & MODPACK DISTRIBUTION RULES
+======================================================================
+Applies to the official compiled .jar releases of this mod (which
+bundle the assets above):
+
+- Modpacks (CurseForge & Non-CurseForge): You may include this mod in
+  modpacks hosted on CurseForge or any other non-CurseForge modpack
+  websites/platforms (e.g., Modrinth, Technic, FTB, GitHub, etc.).
+- Direct Distribution (Strictly Conditional): You may directly bundle
+  the unmodified .jar file inside a modpack for distribution, STRICTLY
+  PROVIDED THAT the modpack is NOT uploaded to, hosted on, or
+  distributed through any cloud storage or file-hosting drive
+  (including, but not limited to, Google Drive, Mega, MediaFire, Baidu
+  Netdisk, Quark Netdisk, 123Pan, etc.) — simply because the author
+  strongly hates cloud drives. Any violation automatically and
+  immediately terminates this permission (including the Modpack
+  Exception in Section 2).
+- Standalone Re-uploads: Re-uploading this mod as a standalone file to
+  other websites or platforms without permission is prohibited.
+
+======================================================================
+5. THIRD-PARTY CODE & ASSETS — Stricter License & Special Rules
+======================================================================
+Applies to any source code, textures, models, or other assets included
+in, modified from, or incorporated from third-party projects.
+
+Where a project incorporates third-party components, their sources,
+attributions, and original licenses are documented in that project's
+README.md and are governed by the following rules:
+
+General Stricter-Applies Rule:
+- More Permissive Original License (e.g., CC0, MIT, BSD): When
+  redistributed as part of this project, the stricter terms of this
+  License apply (including Section 1 MITNC-1.0 exclusion, Section 2
+  NonCommercial, and Section 4 cloud-drive prohibition), while retaining
+  original copyright and attribution notices. Upstream rights remain
+  unaffected.
+- Stricter Original License: That third-party portion remains strictly
+  governed by its original license and is not relaxed by inclusion.
+
+Special License Rules:
+- Strong Copyleft Code (GPL / AGPL): If a specific mod incorporates or
+  derives from GPL or AGPL source code, the ENTIRE source code of that
+  mod overrides Section 1 (MITNC-1.0) and is distributed under the same
+  version of the unmodified GPL / AGPL (without conflicting exclusion
+  clauses). Original in-game assets (Section 2) and promotional media
+  (Section 3) remain separate works and are NOT covered by the GPL;
+  official compiled .jar releases bundling those assets remain subject
+  to Section 4.
+- Weak Copyleft Code (LGPL / MPL-2.0): Only the specific third-party
+  files or modules (and modifications thereto) remain under their
+  original license; all other original source code remains under
+  Section 1 (MITNC-1.0).
+- ShareAlike Assets (CC BY-SA / CC BY-NC-SA): Only those specific
+  assets and direct derivatives thereof are distributed under the
+  matching ShareAlike license; all other original assets remain under
+  Section 2.
+- Licensed All-Rights-Reserved (ARR) Content: Third-party ARR code or
+  assets included with written permission remain strictly ARR and may
+  not be extracted or reused by others.
+
+Documentation & Precedence: Specific third-party components and
+applicable license overrides are listed in each project's README.md. In
+the event of a conflict, mandatory terms of the applicable third-party
+license prevail for the affected portion.
+
+======================================================================
+6. COMMUNITY ECOSYSTEM, PORTING & CONTRIBUTIONS
+======================================================================
+- Modpack Tweaks, Datapacks, Addons & Resource Packs: Creating and
+  distributing independent datapacks, configuration scripts (e.g.,
+  KubeJS, CraftTweaker), compatibility/extension addons, and original
+  resource packs is explicitly welcomed. Resource packs that modify or
+  redistribute this mod's original textures must comply with Section 2
+  (CC BY-NC 4.0).
+- Mod Porting Rules:
+  * Porting After Inactivity or Discontinuation: If the author has not
+    updated a mod for more than six (6) consecutive months, or has
+    explicitly stated no intention to continue maintaining it, anyone
+    may directly port and publish that mod (including its source code,
+    data files, and Section 2 in-game assets, but EXCLUDING Section 3
+    cover art, logos, and promotional/fursona artwork).
+  * Backporting Within the Active Period: If fewer than six (6) months
+    have elapsed since the last update and the mod is still actively
+    maintained, you must email oritong@outlook.com to obtain permission
+    before backporting it to older Minecraft versions.
+  * Mandatory License Continuity: Under all porting circumstances, any
+    ported release MUST continue to be distributed under the full Choco
+    Mocha Multi-License, retain clear credit and links to the original
+    author (oritong), and comply with all restrictions herein (including
+    Sections 1, 3, 4, and any applicable Section 5 overrides such as
+    GPL).
+- Community Contributions (Pull Requests): By submitting any pull
+  request (code, data, translations, or other contributions) to this
+  project's official repository, you agree to license your contribution
+  under the applicable sections of this License (Section 1 or Section 5
+  for code and data; Section 2 for translations and assets).
+
+======================================================================
+7. VERSIONING, LANGUAGE PRECEDENCE & CONTACT
+======================================================================
+- Version Applicability: If the online version of this License is
+  updated in the future, the terms applicable to a specific release are
+  governed by the LICENSE file bundled inside that release's official
+  .jar archive.
+- Language Precedence: In the event of any discrepancy between the
+  English and Chinese versions of this License, the English version
+  shall prevail.
+- Contact & Special Inquiries: For any other special licensing
+  requests, permissions, or questions not covered above, please email
+  the author at: oritong@outlook.com
+
+======================================================================
+8. SPECIAL CLAUSE — "Don't Be a Jerk" (ARR Override)
+======================================================================
+If you are an asshole, all mods covered by this License are strictly All
+Rights Reserved (ARR) to you.
+
+For anyone engaging in harassment, malicious defamation, theft,
+unauthorized resale, impersonation, blatant violation of this License,
+or other universally recognized jerk behavior, all additional
+permissions, modpack exceptions, porting permissions, and privileges
+granted by the author under this License are automatically and
+immediately revoked. To the fullest extent permitted by law, all
+covered mods are treated as All Rights Reserved (ARR) for such parties,
+and the author reserves all rights to take legal action.

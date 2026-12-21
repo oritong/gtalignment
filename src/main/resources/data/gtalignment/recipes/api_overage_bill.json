@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PEP",
+    "DCD",
+    "PEP"
+  ],
+  "key": {
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "E": {
+      "item": "minecraft:emerald"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "C": {
+      "tag": "gtceu:circuits/hv"
+    }
+  },
+  "result": {
+    "item": "gtalignment:api_overage_bill",
+    "count": 1
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WPW",
+    "PCP",
+    "WPW"
+  ],
+  "key": {
+    "W": {
+      "tag": "minecraft:wool"
+    },
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "C": {
+      "tag": "gtceu:circuits/lv"
+    }
+  },
+  "result": {
+    "item": "gtalignment:grandma_bedtime_recipe_cover",
+    "count": 1
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "com.oritong.gtalignment.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "gtalignment.refmap.json",
+  "mixins": [
+    "LevelTimeInversionMixin",
+    "RecipeLogicMixin",
+    "GTRecipesMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

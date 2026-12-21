@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GEG",
+    "CPC",
+    "GEG"
+  ],
+  "key": {
+    "G": {
+      "tag": "forge:plates/gold"
+    },
+    "E": {
+      "item": "minecraft:emerald"
+    },
+    "C": {
+      "tag": "gtceu:circuits/hv"
+    },
+    "P": {
+      "item": "minecraft:paper"
+    }
+  },
+  "result": {
+    "item": "gtalignment:pro_chip",
+    "count": 1
+  }
+}
