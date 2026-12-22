@@ -154,9 +154,9 @@ if (realDelivered > 0L) {
 
 产物在 `build/libs/`。
 
-> **注**：本 `README.md` 由[某四色图标、元素周期表第 2 号](https://gemini.google.com/)的模型阅读 [pashippercode/README.MaDe](https://github.com/pashippercode/README.MaDe) 后直接生成。
-
 ### 许可与素材声明
+
+> **注**：本 `README.md` 由[某四色图标、元素周期表第 2 号](https://gemini.google.com/)的模型阅读 [pashippercode/README.MaDe](https://github.com/pashippercode/README.MaDe) 后直接生成。
 
 本项目采用 **Choco Mocha Multi-License v1.0**（2026-12-20 生效），完整条款见 [LICENSE](./LICENSE) 及[中英文在线版](https://oritong.github.io/#/wiki/choco-mocha/multi-license)（如有差异以英文版为准）：
 
@@ -198,9 +198,9 @@ Even the UI constants don't bother hiding the bit (`#FAF9F5` warm paper + `#D977
 - Commands (op level 2): `/gta popup|risk|timeinvert|refusal|quota|overload|hud|thinking|ash|senate|degrade`.
 - Build pitfall: `build.gradle` hardcodes local Windows `flatDir` paths (`D:/MCMOD/ChocoMochaCore/build/libs` and local `gtceu`/`ldlib` maven folders). Fix those before running `./gradlew build`; output lands in `build/libs/`.
 
-> **Note**: This `README.md` was generated directly by a [certain four-color, atomic-number-2](https://gemini.google.com/) model after reading [pashippercode/README.MaDe](https://github.com/pashippercode/README.MaDe).
-
 ### License & Artwork Notice
+
+> **Note**: This `README.md` was generated directly by a [certain four-color, atomic-number-2](https://gemini.google.com/) model after reading [pashippercode/README.MaDe](https://github.com/pashippercode/README.MaDe).
 
 Licensed under **Choco Mocha Multi-License v1.0** (effective 2026-12-20; see [LICENSE](./LICENSE) and [official bilingual text](https://oritong.github.io/#/wiki/choco-mocha/multi-license); English prevails):
 
