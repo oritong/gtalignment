@@ -257,6 +257,34 @@ public final class QuotaManager {
         }
     }
 
+    /**
+     * Attempts to deduct a fixed quota amount immediately (e.g. for Fingerprint Probe actions).
+     * Returns false if the player is already rate-limited (HTTP 429).
+     */
+    public static boolean consumeExactQuota(ServerPlayer player, double amount) {
+        GtaConfig config = GtaConfigManager.get();
+        if (!config.quotaEnabled || player == null || amount <= 0.0D) {
+            return true;
+        }
+        ensureWindowInitialized(player);
+        if (isRateLimited(player)) {
+            return false;
+        }
+        double maxQuota = getMaxQuota(player);
+        double prev = PlayerQuotaData.getQuotaUsed(player);
+        double next = Math.min(maxQuota, prev + amount);
+        PlayerQuotaData.setQuotaUsed(player, next);
+        if (next >= maxQuota - 1.0E-6D && prev < maxQuota - 1.0E-6D) {
+            PlayerQuotaData.setHasEverHit429(player, true);
+            player.sendSystemMessage(Component.empty()
+                .append(RefusalMessenger.prefix())
+                .append(Component.translatable("message.gtalignment.quota_429_hit")
+                    .withStyle(ChatFormatting.RED)));
+        }
+        syncToPlayer(player);
+        return true;
+    }
+
     public static void redeemOverageBill(ServerPlayer player) {
         long now = player.level().getGameTime();
         int windowTicks = getEffectiveWindowTicks(player);

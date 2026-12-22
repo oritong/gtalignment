@@ -90,6 +90,19 @@ public final class GtaRecipes {
             .duration(200)
             .EUt(GTValues.VA[GTValues.HV])
             .save(provider);
+
+        // 5. Senate Approval Stamp (IV Assembler)
+        GTRecipeTypes.ASSEMBLER_RECIPES
+            .recipeBuilder(new ResourceLocation("gtceu", "gtalignment_senate_approval_stamp"))
+            .inputItems(CustomTags.IV_CIRCUITS, 2)
+            .inputItems(TagPrefix.plate, GTMaterials.Gold, 4)
+            .inputItems(Items.RED_DYE, 2)
+            .inputItems(Items.PAPER, 2)
+            .inputFluids(GTMaterials.SolderingAlloy, 288)
+            .outputItems(GtaItems.senateApprovalStamp())
+            .duration(200)
+            .EUt(GTValues.VA[GTValues.IV])
+            .save(provider);
     }
 
     private static Item requireGtItem(String path) {

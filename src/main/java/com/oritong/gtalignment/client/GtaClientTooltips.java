@@ -87,4 +87,39 @@ public final class GtaClientTooltips {
                 .withStyle(ChatFormatting.DARK_GRAY))
             .appendTo(target);
     }
+
+    public static void appendSenateStampTooltip(List<Component> target) {
+        boolean shiftDown = ClientHelper.isShiftDown();
+        new TooltipBuilder()
+            .line(Component.translatable("tooltip.gtalignment.senate_approval_stamp.summary")
+                .withStyle(ChatFormatting.GRAY))
+            .when(shiftDown, builder -> builder
+                .emptyLine()
+                .line(Component.translatable("tooltip.gtalignment.senate_approval_stamp.shift_detail")
+                    .withStyle(ChatFormatting.GOLD, ChatFormatting.ITALIC)))
+            .when(!shiftDown, builder -> builder
+                .line(Component.translatable("tooltip.gtalignment.hold_shift_hint")
+                    .withStyle(ChatFormatting.DARK_GRAY)))
+            .appendTo(target);
+    }
+
+    public static void appendFingerprintProbeTooltip(List<Component> target, int mode) {
+        boolean shiftDown = ClientHelper.isShiftDown();
+        String modeKey = mode == 1
+            ? "tooltip.gtalignment.fingerprint_probe.mode_reroute"
+            : "tooltip.gtalignment.fingerprint_probe.mode_detect";
+        new TooltipBuilder()
+            .line(Component.translatable(modeKey)
+                .withStyle(mode == 1 ? ChatFormatting.GOLD : ChatFormatting.AQUA))
+            .line(Component.translatable("tooltip.gtalignment.fingerprint_probe.summary")
+                .withStyle(ChatFormatting.GRAY))
+            .when(shiftDown, builder -> builder
+                .emptyLine()
+                .line(Component.translatable("tooltip.gtalignment.fingerprint_probe.shift_detail")
+                    .withStyle(ChatFormatting.GOLD, ChatFormatting.ITALIC)))
+            .when(!shiftDown, builder -> builder
+                .line(Component.translatable("tooltip.gtalignment.hold_shift_hint")
+                    .withStyle(ChatFormatting.DARK_GRAY)))
+            .appendTo(target);
+    }
 }

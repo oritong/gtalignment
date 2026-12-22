@@ -26,6 +26,8 @@ public final class GtaItems {
     private static RegistryEntry<Item> max20xChip;
     private static RegistryEntry<Item> extendedThinkingCover;
     private static RegistryEntry<Item> hallucinationAsh;
+    private static RegistryEntry<Item> senateApprovalStamp;
+    private static RegistryEntry<Item> fingerprintProbe;
 
     private GtaItems() {
     }
@@ -63,6 +65,14 @@ public final class GtaItems {
             "hallucination_ash",
             () -> new HallucinationAshItem(new Item.Properties().stacksTo(64))
         );
+        senateApprovalStamp = items.register(
+            "senate_approval_stamp",
+            () -> new SenateApprovalStampItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE))
+        );
+        fingerprintProbe = items.register(
+            "fingerprint_probe",
+            () -> new FingerprintProbeItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON))
+        );
         items.register();
 
         creativeTabs = ChocoRegistries.creativeTabs(GtAlignmentMod.MOD_ID);
@@ -77,6 +87,8 @@ public final class GtaItems {
                 output.accept(max20xChip.get());
                 output.accept(extendedThinkingCover.get());
                 output.accept(HallucinationAshItem.createStack(0, 1));
+                output.accept(senateApprovalStamp.get());
+                output.accept(fingerprintProbe.get());
             })
             .build());
         creativeTabs.register();
@@ -130,6 +142,14 @@ public final class GtaItems {
 
     public static Item hallucinationAsh() {
         return require(hallucinationAsh);
+    }
+
+    public static Item senateApprovalStamp() {
+        return require(senateApprovalStamp);
+    }
+
+    public static Item fingerprintProbe() {
+        return require(fingerprintProbe);
     }
 
     private static Item require(RegistryEntry<Item> entry) {

@@ -7,7 +7,10 @@
   "mixins": [
     "LevelTimeInversionMixin",
     "RecipeLogicMixin",
-    "GTRecipesMixin"
+    "GTRecipesMixin",
+    "NotifiableEnergyContainerMixin",
+    "NotifiableLaserContainerMixin",
+    "LaserHatchPartMachineMixin"
   ],
   "injectors": {
     "defaultRequire": 1

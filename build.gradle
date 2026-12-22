@@ -53,6 +53,13 @@ mixin {
 
 repositories {
     maven { url = 'https://maven.minecraftforge.net/' }
+    maven {
+        name = 'Modrinth'
+        url = 'https://api.modrinth.com/maven'
+        content {
+            includeGroup 'maven.modrinth'
+        }
+    }
     flatDir {
         dirs 'D:/MCMOD/ChocoMochaCore/build/libs',
              'D:/MCMOD/modern_overclock_for_gtm/local_maven/com/gregtechceu/gtceu/7.5.3',
@@ -69,6 +76,7 @@ dependencies {
     implementation fg.deobf('com.oritong.chocomocha_core:chocomocha_core-forge-1.20.1:1.0.2')
     compileOnly fg.deobf('com.gregtechceu.gtceu:gtceu:7.5.3')
     compileOnly fg.deobf('com.lowdragmc.ldlib:ldlib-forge:1.0.50')
+    compileOnly fg.deobf('maven.modrinth:jade:11.13.4+forge')
 }
 
 tasks.withType(JavaCompile).configureEach {

@@ -6,6 +6,7 @@ import com.oritong.chocomocha_core.api.client.ChocoConfigScreens;
 import com.oritong.chocomocha_core.api.network.ChocoNetwork;
 import com.oritong.chocomocha_core.api.network.NetworkChannel;
 import com.oritong.chocomocha_core.platform.forge.ForgeCoreBootstrap;
+import com.oritong.gtalignment.compat.top.GtaTopCompat;
 import com.oritong.gtalignment.config.GtaConfig;
 import com.oritong.gtalignment.config.GtaConfigManager;
 import com.oritong.gtalignment.cover.GtaCovers;
@@ -17,6 +18,7 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.DistExecutor;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.event.lifecycle.InterModEnqueueEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import org.slf4j.Logger;
 
@@ -42,6 +44,7 @@ public final class GtAlignmentMod {
         GtaEffects.register();
         GtaItems.register(modBus);
         modBus.addGenericListener(CoverDefinition.class, GtaCovers::register);
+        modBus.addListener((InterModEnqueueEvent event) -> GtaTopCompat.registerIfLoaded());
 
         networkChannel = ChocoNetwork.createChannel(MOD_ID, "main", "1");
         GtaNetwork.registerPackets(networkChannel);

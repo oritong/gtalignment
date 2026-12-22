@@ -3,11 +3,18 @@ package com.oritong.gtalignment.client;
 import com.oritong.chocomocha_core.api.client.ClientHelper;
 import com.oritong.gtalignment.client.ui.InstaBanSuspensionScreen;
 import com.oritong.gtalignment.client.ui.JumpscareSuspensionScreen;
+import com.oritong.gtalignment.client.ui.CancelRetentionModalScreen;
 import com.oritong.gtalignment.client.ui.OpeningSuspensionScreen;
 import com.oritong.gtalignment.client.ui.PricingModalScreen;
+import com.oritong.gtalignment.client.ui.SenateHearingScreen;
+import com.oritong.gtalignment.network.OpenCancelModalPacket;
+import com.oritong.gtalignment.network.OpenSenateHearingPacket;
+import com.oritong.gtalignment.network.SenateHearingResultPacket;
 import com.oritong.gtalignment.network.ShowPopupPacket;
 import com.oritong.gtalignment.network.ShowReceiptToastPacket;
+import com.oritong.gtalignment.network.SyncDegradeStatePacket;
 import com.oritong.gtalignment.network.SyncQuotaPacket;
+import com.oritong.gtalignment.network.SyncSenatePermitPacket;
 import com.oritong.gtalignment.network.SyncTimeInversionPacket;
 import com.oritong.gtalignment.time.SanFranciscoTimeState;
 import net.minecraft.client.Minecraft;
@@ -65,5 +72,37 @@ public final class GtaClientPacketHandler {
 
     public static void handleShowReceiptToast(ShowReceiptToastPacket packet) {
         ClientHelper.execute(() -> GtaClientQuotaState.showReceipt(packet.invoiceCode()));
+    }
+
+    public static void handleOpenSenateHearing(OpenSenateHearingPacket packet) {
+        SenateHearingScreen.open(packet.pos(), packet.ratedAmps(), packet.preview());
+    }
+
+    public static void handleSenateHearingResult(SenateHearingResultPacket packet) {
+        SenateHearingScreen.deliverResult(packet);
+    }
+
+    public static void handleSyncSenatePermit(SyncSenatePermitPacket packet) {
+        ClientHelper.execute(() -> {
+            if (packet.fullSync()) {
+                GtaClientSenateState.replaceAll(packet.permits());
+            } else {
+                GtaClientSenateState.setPermit(packet.singlePos(), packet.singleApproved(), packet.singlePermitId());
+            }
+        });
+    }
+
+    public static void handleOpenCancelModal(OpenCancelModalPacket packet) {
+        CancelRetentionModalScreen.open(packet.pos(), packet.ratedAmps(), packet.preview());
+    }
+
+    public static void handleSyncDegradeState(SyncDegradeStatePacket packet) {
+        ClientHelper.execute(() -> {
+            if (packet.fullSync()) {
+                GtaClientDegradeState.replaceAll(packet.exposedPositions());
+            } else {
+                GtaClientDegradeState.setExposed(packet.singlePos(), packet.singleExposed());
+            }
+        });
     }
 }

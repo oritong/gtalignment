@@ -2,6 +2,7 @@ package com.oritong.gtalignment.client;
 
 import com.oritong.gtalignment.GtAlignmentMod;
 import com.oritong.gtalignment.client.ui.QuotaHudOverlay;
+import com.oritong.gtalignment.client.ui.SenateCrosshairOverlay;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
 import net.minecraftforge.client.gui.overlay.VanillaGuiOverlay;
@@ -19,6 +20,11 @@ public final class GtaClientModEvents {
             VanillaGuiOverlay.HOTBAR.id(),
             "quota_hud",
             QuotaHudOverlay.OVERLAY
+        );
+        event.registerBelow(
+            VanillaGuiOverlay.CROSSHAIR.id(),
+            "senate_crosshair_status",
+            SenateCrosshairOverlay.OVERLAY
         );
     }
 }

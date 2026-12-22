@@ -12,7 +12,11 @@ import com.oritong.gtalignment.config.GtaConfig;
 import com.oritong.gtalignment.config.GtaConfigManager;
 import com.oritong.gtalignment.cover.ExtendedThinkingCover;
 import com.oritong.gtalignment.cover.GrandmaBedtimeCover;
+import com.oritong.gtalignment.degrade.DegradeManager;
+import com.oritong.gtalignment.degrade.DegradeRecord;
 import com.oritong.gtalignment.item.HallucinationAshItem;
+import com.oritong.gtalignment.network.OpenCancelModalPacket;
+import com.oritong.gtalignment.network.OpenSenateHearingPacket;
 import com.oritong.gtalignment.network.ShowPopupPacket;
 import com.oritong.gtalignment.quota.PlayerQuotaData;
 import com.oritong.gtalignment.quota.QuotaManager;
@@ -22,6 +26,7 @@ import com.oritong.gtalignment.refusal.RefusalChecker;
 import com.oritong.gtalignment.refusal.RefusalMatch;
 import com.oritong.gtalignment.risk.PlayerRiskData;
 import com.oritong.gtalignment.risk.RiskManager;
+import com.oritong.gtalignment.senate.SenateSecurityManager;
 import com.oritong.gtalignment.thinking.ThinkingHelper;
 import com.oritong.gtalignment.time.SanFranciscoTimeState;
 import net.minecraft.commands.CommandSourceStack;
@@ -63,7 +68,21 @@ public final class GtaCommands {
                     .then(Commands.literal("pricing")
                         .executes(ctx -> sendPopup(ctx.getSource(), ShowPopupPacket.PopupType.PRICING)))
                     .then(Commands.literal("max20ban")
-                        .executes(ctx -> sendPopup(ctx.getSource(), ShowPopupPacket.PopupType.INSTABAN))))
+                        .executes(ctx -> sendPopup(ctx.getSource(), ShowPopupPacket.PopupType.INSTABAN)))
+                    .then(Commands.literal("senate")
+                        .executes(ctx -> sendSenatePreview(ctx.getSource(), 64))
+                        .then(Commands.argument("amps", IntegerArgumentType.integer(1, 65536))
+                            .executes(ctx -> sendSenatePreview(
+                                ctx.getSource(),
+                                IntegerArgumentType.getInteger(ctx, "amps")
+                            ))))
+                    .then(Commands.literal("cancel")
+                        .executes(ctx -> sendCancelPreview(ctx.getSource(), 16))
+                        .then(Commands.argument("amps", IntegerArgumentType.integer(2, 65536))
+                            .executes(ctx -> sendCancelPreview(
+                                ctx.getSource(),
+                                IntegerArgumentType.getInteger(ctx, "amps")
+                            )))))
                 .then(Commands.literal("risk")
                     .then(Commands.argument("player", EntityArgument.player())
                         .then(Commands.literal("get")
@@ -134,7 +153,16 @@ public final class GtaCommands {
                             .executes(ctx -> setHudAlpha(
                                 ctx.getSource(),
                                 (float) DoubleArgumentType.getDouble(ctx, "value")
-                            )))))
+                            ))))
+                    .then(Commands.literal("hatch")
+                        .then(Commands.literal("AUTO")
+                            .executes(ctx -> setHatchDisplayMode(ctx.getSource(), "AUTO")))
+                        .then(Commands.literal("CROSSHAIR")
+                            .executes(ctx -> setHatchDisplayMode(ctx.getSource(), "CROSSHAIR")))
+                        .then(Commands.literal("HUD_MOD")
+                            .executes(ctx -> setHatchDisplayMode(ctx.getSource(), "HUD_MOD")))
+                        .then(Commands.literal("BOTH")
+                            .executes(ctx -> setHatchDisplayMode(ctx.getSource(), "BOTH")))))
                 .then(Commands.literal("thinking")
                     .then(Commands.literal("overflow")
                         .executes(ctx -> forceThinkingOverflow(ctx.getSource())))
@@ -147,6 +175,24 @@ public final class GtaCommands {
                             ctx.getSource(),
                             IntegerArgumentType.getInteger(ctx, "id")
                         ))))
+                .then(Commands.literal("senate")
+                    .then(Commands.literal("approve")
+                        .executes(ctx -> approveSenateHatch(ctx.getSource())))
+                    .then(Commands.literal("revoke")
+                        .executes(ctx -> revokeSenateHatch(ctx.getSource())))
+                    .then(Commands.literal("status")
+                        .executes(ctx -> senateStatus(ctx.getSource()))))
+                .then(Commands.literal("degrade")
+                    .then(Commands.literal("set")
+                        .then(Commands.argument("enabled", BoolArgumentType.bool())
+                            .executes(ctx -> setDegradeHatch(
+                                ctx.getSource(),
+                                BoolArgumentType.getBool(ctx, "enabled")
+                            ))))
+                    .then(Commands.literal("expose")
+                        .executes(ctx -> exposeDegradeHatch(ctx.getSource())))
+                    .then(Commands.literal("status")
+                        .executes(ctx -> degradeStatus(ctx.getSource()))))
         );
     }
 
@@ -412,6 +458,15 @@ public final class GtaCommands {
         return 1;
     }
 
+    private static int setHatchDisplayMode(CommandSourceStack source, String mode) {
+        GtaConfig updated = GtaConfigManager.update(cfg -> cfg.hatchStatusDisplayMode = mode);
+        source.sendSuccess(
+            () -> Component.translatable("command.gtalignment.hud_hatch_mode_set", updated.hatchStatusDisplayMode),
+            true
+        );
+        return 1;
+    }
+
     private static int forceThinkingOverflow(CommandSourceStack source) {
         MetaMachine machine = getLookedAtMachine(source);
         if (machine == null) {
@@ -480,5 +535,177 @@ public final class GtaCommands {
             source.sendFailure(Component.translatable("command.gtalignment.player_required"));
             return 0;
         }
+    }
+
+    private static int sendSenatePreview(CommandSourceStack source, int amps) {
+        try {
+            ServerPlayer player = source.getPlayerOrException();
+            GtAlignmentMod.network().sendToPlayer(player, new OpenSenateHearingPacket(player.blockPosition(), amps, true));
+            source.sendSuccess(
+                () -> Component.translatable("command.gtalignment.senate_preview_sent", amps),
+                true
+            );
+            return 1;
+        } catch (Exception ex) {
+            source.sendFailure(Component.translatable("command.gtalignment.player_required"));
+            return 0;
+        }
+    }
+
+    private static int approveSenateHatch(CommandSourceStack source) {
+        MetaMachine machine = getLookedAtMachine(source);
+        if (machine == null) {
+            return 0;
+        }
+        if (!SenateSecurityManager.isControlledHatch(machine)) {
+            source.sendFailure(Component.translatable("command.gtalignment.senate_not_hatch"));
+            return 0;
+        }
+        if (!(machine.getLevel() instanceof ServerLevel level)) {
+            return 0;
+        }
+        String permit = SenateSecurityManager.approveAndSync(level, machine.getPos());
+        SenateSecurityManager.playApprovedEffects(level, machine.getPos());
+        int rated = SenateSecurityManager.getRatedAmperage(machine);
+        source.sendSuccess(
+            () -> Component.translatable("command.gtalignment.senate_approved_cmd", machine.getPos().toShortString(), rated, permit),
+            true
+        );
+        return 1;
+    }
+
+    private static int revokeSenateHatch(CommandSourceStack source) {
+        MetaMachine machine = getLookedAtMachine(source);
+        if (machine == null) {
+            return 0;
+        }
+        if (!SenateSecurityManager.isControlledHatch(machine)) {
+            source.sendFailure(Component.translatable("command.gtalignment.senate_not_hatch"));
+            return 0;
+        }
+        if (!(machine.getLevel() instanceof ServerLevel level)) {
+            return 0;
+        }
+        SenateSecurityManager.revokeAndSync(level, machine.getPos());
+        source.sendSuccess(
+            () -> Component.translatable("command.gtalignment.senate_revoked_cmd", machine.getPos().toShortString()),
+            true
+        );
+        return 1;
+    }
+
+    private static int senateStatus(CommandSourceStack source) {
+        MetaMachine machine = getLookedAtMachine(source);
+        if (machine == null) {
+            return 0;
+        }
+        if (!SenateSecurityManager.isControlledHatch(machine)) {
+            source.sendFailure(Component.translatable("command.gtalignment.senate_not_hatch"));
+            return 0;
+        }
+        int rated = SenateSecurityManager.getRatedAmperage(machine);
+        boolean approved = SenateSecurityManager.isApproved(machine.getLevel(), machine.getPos());
+        long allowed = SenateSecurityManager.getAllowedAmperage(machine, rated);
+        String permit = approved ? SenateSecurityManager.getPermitId(machine.getLevel(), machine.getPos()) : "-";
+        source.sendSuccess(
+            () -> Component.translatable(
+                "command.gtalignment.senate_status",
+                machine.getPos().toShortString(),
+                rated,
+                allowed,
+                String.valueOf(approved),
+                permit
+            ),
+            false
+        );
+        return 1;
+    }
+
+    private static int sendCancelPreview(CommandSourceStack source, int amps) {
+        try {
+            ServerPlayer player = source.getPlayerOrException();
+            GtAlignmentMod.network().sendToPlayer(player, new OpenCancelModalPacket(player.blockPosition(), amps, true));
+            source.sendSuccess(
+                () -> Component.translatable("command.gtalignment.cancel_preview_sent", amps),
+                true
+            );
+            return 1;
+        } catch (Exception ex) {
+            source.sendFailure(Component.translatable("command.gtalignment.player_required"));
+            return 0;
+        }
+    }
+
+    private static int setDegradeHatch(CommandSourceStack source, boolean enabled) {
+        MetaMachine machine = getLookedAtMachine(source);
+        if (machine == null) {
+            return 0;
+        }
+        if (!DegradeManager.isEligibleHatch(machine)) {
+            source.sendFailure(Component.translatable("command.gtalignment.degrade_not_hatch"));
+            return 0;
+        }
+        if (!(machine.getLevel() instanceof ServerLevel level)) {
+            return 0;
+        }
+        DegradeManager.setDegraded(level, machine.getPos(), enabled);
+        source.sendSuccess(
+            () -> Component.translatable("command.gtalignment.degrade_set_cmd", machine.getPos().toShortString(), String.valueOf(enabled)),
+            true
+        );
+        return 1;
+    }
+
+    private static int exposeDegradeHatch(CommandSourceStack source) {
+        MetaMachine machine = getLookedAtMachine(source);
+        if (machine == null) {
+            return 0;
+        }
+        if (!DegradeManager.isEligibleHatch(machine)) {
+            source.sendFailure(Component.translatable("command.gtalignment.degrade_not_hatch"));
+            return 0;
+        }
+        if (!(machine.getLevel() instanceof ServerLevel level)) {
+            return 0;
+        }
+        DegradeRecord rec = DegradeManager.getRecord(level, machine.getPos());
+        if (!rec.degraded()) {
+            source.sendFailure(Component.translatable("command.gtalignment.degrade_not_degraded"));
+            return 0;
+        }
+        DegradeManager.setExposed(level, machine.getPos(), true);
+        source.sendSuccess(
+            () -> Component.translatable("command.gtalignment.degrade_exposed_cmd", machine.getPos().toShortString()),
+            true
+        );
+        return 1;
+    }
+
+    private static int degradeStatus(CommandSourceStack source) {
+        MetaMachine machine = getLookedAtMachine(source);
+        if (machine == null) {
+            return 0;
+        }
+        if (!DegradeManager.isEligibleHatch(machine)) {
+            source.sendFailure(Component.translatable("command.gtalignment.degrade_not_hatch"));
+            return 0;
+        }
+        if (!(machine.getLevel() instanceof ServerLevel level)) {
+            return 0;
+        }
+        int rated = SenateSecurityManager.getRatedAmperage(machine);
+        DegradeRecord rec = DegradeManager.getRecord(level, machine.getPos());
+        source.sendSuccess(
+            () -> Component.translatable(
+                "command.gtalignment.degrade_status",
+                machine.getPos().toShortString(),
+                rated,
+                String.valueOf(rec.degraded()),
+                String.valueOf(rec.exposed()),
+                rec.rerouteFails()
+            ),
+            false
+        );
+        return 1;
     }
 }

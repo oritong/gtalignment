@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " G ",
+    "TCT",
+    "RIR"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "T": {
+      "tag": "forge:ingots/tin"
+    },
+    "C": {
+      "tag": "gtceu:circuits/lv"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "I": {
+      "tag": "forge:rods/iron"
+    }
+  },
+  "result": {
+    "item": "gtalignment:fingerprint_probe",
+    "count": 1
+  }
+}

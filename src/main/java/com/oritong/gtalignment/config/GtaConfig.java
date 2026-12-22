@@ -69,6 +69,25 @@ public final class GtaConfig {
     public double thinkingOverflowPackedIce = 0.08D;
     public double thinkingOverflowBlueIce = 0.0D;
 
+    // Module 5: 16A+ High-Amperage National Security Approval
+    public boolean ampSecurityEnabled = true;
+    public int ampSecurityThreshold = 16;
+    public boolean ampStrictBlock = false;
+    public double ampHearingRejectChance = 0.15D;
+    public double ampHearingHighRiskRejectChance = 0.40D;
+
+    // Module 6: Silent Quantization Routing & Fingerprint Probe
+    public boolean degradeEnabled = true;
+    public double degradeChance = 0.10D;
+    public double degradeProbeQuotaRatio = 0.01D;
+    public double degradeRerouteQuotaRatio = 0.01D;
+    public double degradeRerouteSuccessChance = 0.80D;
+    public double degradeCancelRiskChance = 0.25D;
+    public int degradeCancelRiskAmount = 3;
+
+    // Status overlay integration (AUTO: use Jade/TOP if installed, else crosshair pill)
+    public String hatchStatusDisplayMode = "AUTO";
+
     public static List<String> defaultFalsePositiveKeywords() {
         return new ArrayList<>(List.of(
             "coke",
@@ -171,6 +190,27 @@ public final class GtaConfig {
         thinkingOverflowIce = clamp01(thinkingOverflowIce);
         thinkingOverflowPackedIce = clamp01(thinkingOverflowPackedIce);
         thinkingOverflowBlueIce = clamp01(thinkingOverflowBlueIce);
+
+        ampSecurityThreshold = Math.max(1, ampSecurityThreshold);
+        ampHearingRejectChance = clamp01(ampHearingRejectChance);
+        ampHearingHighRiskRejectChance = clamp01(ampHearingHighRiskRejectChance);
+
+        degradeChance = clamp01(degradeChance);
+        degradeProbeQuotaRatio = clamp01(degradeProbeQuotaRatio);
+        degradeRerouteQuotaRatio = clamp01(degradeRerouteQuotaRatio);
+        degradeRerouteSuccessChance = clamp01(degradeRerouteSuccessChance);
+        degradeCancelRiskChance = clamp01(degradeCancelRiskChance);
+        degradeCancelRiskAmount = clamp(degradeCancelRiskAmount, 0, 100);
+
+        if (hatchStatusDisplayMode == null) {
+            hatchStatusDisplayMode = "AUTO";
+        } else {
+            String normalizedMode = hatchStatusDisplayMode.trim().toUpperCase(Locale.ROOT);
+            hatchStatusDisplayMode = switch (normalizedMode) {
+                case "AUTO", "CROSSHAIR", "HUD_MOD", "BOTH" -> normalizedMode;
+                default -> "AUTO";
+            };
+        }
     }
 
     private static int clamp(int value, int min, int max) {

@@ -1,6 +1,8 @@
 package com.oritong.gtalignment.client;
 
 import com.gregtechceu.gtceu.api.blockentity.MetaMachineBlockEntity;
+import com.gregtechceu.gtceu.api.item.tool.GTToolType;
+import com.gregtechceu.gtceu.api.item.tool.ToolHelper;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.feature.IUIMachine;
 import com.lowdragmc.lowdraglib.gui.modular.ModularUIGuiContainer;
@@ -8,13 +10,24 @@ import com.oritong.chocomocha_core.api.client.ClientHelper;
 import com.oritong.gtalignment.GtAlignmentMod;
 import com.oritong.gtalignment.client.ui.MachineRateLimitOverlay;
 import com.oritong.gtalignment.client.ui.OpeningSuspensionScreen;
+import com.oritong.gtalignment.item.GtaItems;
 import com.oritong.gtalignment.network.MachineGuiOpenedPacket;
+import com.oritong.gtalignment.network.RequestCancelModalPacket;
+import com.oritong.gtalignment.network.RequestSenateHearingPacket;
+import com.oritong.gtalignment.senate.SenateSecurityManager;
 import com.oritong.gtalignment.time.SanFranciscoTimeState;
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.client.event.ScreenEvent;
 import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.eventbus.api.Event;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
@@ -32,6 +45,8 @@ public final class GtaClientEvents {
     public static void onClientLogout(ClientPlayerNetworkEvent.LoggingOut event) {
         GtaClientState.resetSession();
         GtaClientQuotaState.reset();
+        GtaClientSenateState.clear();
+        GtaClientDegradeState.clear();
         SanFranciscoTimeState.setClientInverted(false);
     }
 
@@ -49,6 +64,47 @@ public final class GtaClientEvents {
 
         if (mc.screen == null && GtaClientState.consumePendingOpeningPopup()) {
             OpeningSuspensionScreen.open();
+        }
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
+        if (!event.getLevel().isClientSide() || event.getHand() != InteractionHand.MAIN_HAND) {
+            return;
+        }
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null || mc.level == null) {
+            return;
+        }
+        boolean sneaking = mc.options.keyShift.isDown()
+            || mc.player.isShiftKeyDown()
+            || mc.player.isCrouching()
+            || mc.player.isSecondaryUseActive();
+        if (!sneaking) {
+            return;
+        }
+        ItemStack held = mc.player.getMainHandItem();
+        if (!held.isEmpty() && (held.is(GtaItems.fingerprintProbe())
+            || held.is(GtaItems.senateApprovalStamp())
+            || ToolHelper.is(held, GTToolType.WRENCH))) {
+            return;
+        }
+        BlockPos pos = event.getPos();
+        MetaMachine machine = MetaMachine.getMachine(mc.level, pos);
+        if (SenateSecurityManager.requiresApproval(machine) && !GtaClientSenateState.isApproved(pos)) {
+            GtAlignmentMod.network().sendToServer(new RequestSenateHearingPacket(pos));
+            event.setUseBlock(Event.Result.DENY);
+            event.setUseItem(Event.Result.DENY);
+            event.setCancellationResult(InteractionResult.SUCCESS);
+            event.setCanceled(true);
+            return;
+        }
+        if (SenateSecurityManager.isControlledHatch(machine) && GtaClientDegradeState.isExposed(pos)) {
+            GtAlignmentMod.network().sendToServer(new RequestCancelModalPacket(pos));
+            event.setUseBlock(Event.Result.DENY);
+            event.setUseItem(Event.Result.DENY);
+            event.setCancellationResult(InteractionResult.SUCCESS);
+            event.setCanceled(true);
         }
     }
 
