@@ -1,5 +1,7 @@
 # GT Alignment
 
+![GregTech: Alignment](./docs/cover_16x10.png)
+
 [![Multi-License: v1.0](https://img.shields.io/badge/Multi--License-v1.0-6f42c1.svg)](https://oritong.github.io/#/wiki/choco-mocha/multi-license)
 [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](./LICENSE)
 [![Assets: CC BY-NC 4.0](https://img.shields.io/badge/Assets-CC%20BY--NC%204.0-blue.svg)](https://creativecommons.org/licenses/by-nc/4.0/)
@@ -28,9 +30,6 @@ private static final int ACCENT   = 0xFFD97757; // 经典陶土橙红
 - **版本**: `1.0.0`（Minecraft `1.20.1` / Forge `[47.1.0,)`）
 - **硬依赖**: `chocomocha_core` `[1.0.2,)`、`gtceu` `[7.0.0,)`、`ldlib` `[1.0.40,)`
 - **可选联动**: `Jade`、`TheOneProbe`（都不装就回退准星提示）
-
-![1](https://ts3.mm.bing.net/th?id=OIP.VKeI8nEP8gP6JBr5JCdyYgAAAA&pid=15.1)
-> 正在核查你的时区和住宅 IP 是否配用小克
 
 ### 1:1 复刻 A 司六件套
 
@@ -96,9 +95,6 @@ defaultHighRiskKeywords()      -> "tnt", "itnt", "gunpowder", "dynamite", ..., "
 
 `幻觉灰烬` 带 16 条[置信度](https://zh.wikipedia.org/zh-hans/%E8%BE%BE%E5%85%8B%E6%95%88%E5%BA%94) 99.8% 的鬼话，烧炼时间精确等于 `1` tick（比[草木灰](https://zh.wikipedia.org/zh-hans/%E8%8D%89%E6%9C%A8%E7%81%B0)还虚）。还能直接吃下去，随机给你套 2 个 15 秒效果（反胃、漂浮、发光、失明、速度 III），顺手甩出小克最经典的讨好型[道歉](https://cjjc.weblio.jp/content/%E9%81%93%E6%AD%89)起手式："您说得完全正确！把幻觉灰烬直接吃下去确实是我考虑不周，对此我深表歉意。"
 
-![Image](https://ts1.mm.bing.net/th?id=OIP.8mX31N7SgJFIrecKEOkjxgAAAA&pid=15.1)
-> 刚刚说完您说得完全正确的机器本人
-
 #### 5. 国会游说、算力[出口管制](https://zh.wikipedia.org/zh-hans/%E5%87%BA%E5%8F%A3%E7%AE%A1%E5%88%B6)与 16A+ 听证会 (`senate` / `item`)
 
 这一段摆明了是在阴阳 A 司天天跑华盛顿喊监管、把高算力和同行描绘成国家安全隐患、顺手搞[出口管制](https://zh.wikipedia.org/zh-hans/%E5%87%BA%E5%8F%A3%E7%AE%A1%E5%88%B6)那套。额定电流超过 `16A`（家用[插座](https://zh.wikipedia.org/zh-hans/%E6%8F%92%E5%BA%A7)以上）的能源/动力/变电站/激光仓未审批前默认锁死 `16A`（`ampStrictBlock = true` 直接归 `0A`），理由是 "前 16A 娱乐安全，剩下全是[国家安全](https://zh.wikipedia.org/zh-hans/%E8%B5%9B%E6%96%87%E5%A5%A5%E7%89%B9%E6%9B%BC)隐患"。
@@ -126,8 +122,6 @@ if (realDelivered > 0L) {
 - **检测模式**：充当[测谎仪](https://zh.wikipedia.org/zh-hans/%E6%B5%8B%E8%B0%8E%E4%BB%AA)现场考经典智商题 [9.11 和 9.9](https://zh.wikipedia.org/zh-hans/%E6%B5%AE%E7%82%B9%E6%95%B0) 以及 `Strawberry 里有几个 r`，答错曝光后 Jade / TOP / 准星才标红。
 - **换节点模式**：强行重连洗 IP，默认 `80%` 成功，失败 1 次后保底重连到 "纯净旧金山住宅光纤节点"。
 - **退订挽留暗黑模式**：对已曝光的降智仓室空手潜行右键，直接弹出 `CancelRetentionModalScreen`（代码注释自己都写了 `Dark-pattern retention modal`），选项里明着让你勾 "我要退订去用开源本地柴油发电机" 和 "隔壁某个肥鱼家的仓室便宜又满血"。选执意退订立刻免费恢复 FP16，代价是 `25%` 概率记你[情绪激动](https://zh.wikipedia.org/zh-hans/%E7%94%B5%E4%BF%A1%E8%AF%88%E9%AA%97)、`+3` 风控值。
-
-![alt text](https://img1.baidu.com/it/u=4153446904,1927218026&fm=253&fmt=auto&app=120&f=JPEG?w=800&h=805)
 
 ### 配置与救砖指令
 
@@ -159,6 +153,8 @@ if (realDelivered > 0L) {
 ```
 
 产物在 `build/libs/`。
+
+> **注**：本 `README.md` 由某四色图标、元素周期表第 2 号（He / 氦）的模型阅读 [pashippercode/README.MaDe](https://github.com/pashippercode/README.MaDe) 后直接生成。
 
 ### 许可与素材声明
 
@@ -202,6 +198,8 @@ Even the UI constants don't bother hiding the bit (`#FAF9F5` warm paper + `#D977
 - Commands (op level 2): `/gta popup|risk|timeinvert|refusal|quota|overload|hud|thinking|ash|senate|degrade`.
 - Build pitfall: `build.gradle` hardcodes local Windows `flatDir` paths (`D:/MCMOD/ChocoMochaCore/build/libs` and local `gtceu`/`ldlib` maven folders). Fix those before running `./gradlew build`; output lands in `build/libs/`.
 
+> **Note**: This `README.md` was generated directly by a certain four-color, atomic-number-2 (Helium) model after reading [pashippercode/README.MaDe](https://github.com/pashippercode/README.MaDe).
+
 ### License & Artwork Notice
 
 Licensed under **Choco Mocha Multi-License v1.0** (effective 2026-12-20; see [LICENSE](./LICENSE) and [official bilingual text](https://oritong.github.io/#/wiki/choco-mocha/multi-license); English prevails):
@@ -212,8 +210,3 @@ Licensed under **Choco Mocha Multi-License v1.0** (effective 2026-12-20; see [LI
 - **Third-Party Cover Models**: Manny / [ningfangtianwai-pixel](https://github.com/ningfangtianwai-pixel), [AI Girls 3D](https://github.com/ningfangtianwai-pixel/ai-girls-3d), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (company logos removed).
 - **`.jar` & Modpacks**: Allowed on CurseForge, Modrinth, Technic, FTB, GitHub, etc., or direct unmodified bundling; **no cloud drives** and no standalone re-uploads.
 - **Porting & Contact**: See [LICENSE](./LICENSE) Sections 6–8; contact `oritong@outlook.com`.
-
----
-
-> **注**：本 `README.md` 由某四色图标、元素周期表第 2 号（He / 氦）的模型阅读 [pashippercode/README.MaDe](https://github.com/pashippercode/README.MaDe) 后直接生成。  
-> **Note**: This `README.md` was generated directly by a certain four-color, atomic-number-2 (Helium) model after reading [pashippercode/README.MaDe](https://github.com/pashippercode/README.MaDe).
