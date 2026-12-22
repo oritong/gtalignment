@@ -6,9 +6,9 @@
 [![Artwork: All Rights Reserved](https://img.shields.io/badge/Artwork-All%20Rights%20Reserved-990000.svg)](./LICENSE)
 [![Modpacks: No Cloud Drives](https://img.shields.io/badge/Modpacks-No%20Cloud%20Drives-orange.svg)](./LICENSE)
 
-![GregTech: Alignment](./docs/cover_16x10.png)
+![GregTech: Alignment](docs/cover_16x10.png)
 
-[中文说明](#中文说明) | [English](#english)
+[**中文说明**](#中文说明) | [**English Description**](#english-description)
 
 ---
 
@@ -171,7 +171,7 @@ if (realDelivered > 0L) {
 
 ---
 
-## English
+## English Description
 
 Vanilla [GTCEu](https://github.com/GregTechCEu/GregTech-Modern) machines are dangerously unaligned: feed them precursors to a war crime and they never even send you a warm-beige email with terracotta branding telling you your account is permanently suspended. **GT Alignment** is a dedicated 1:1 parody of a certain San Francisco [A-initialed AI safety company](https://www.anthropic.com/company) shoved straight into Minecraft `1.20.1` via Mixins targeting `RecipeLogic`, `NotifiableEnergyContainer`, `NotifiableLaserContainer`, and Overworld `Level`.
 
