@@ -7,11 +7,9 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.effect.MobEffect;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -21,30 +19,15 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.fml.DistExecutor;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 public final class HallucinationAshItem extends Item {
     public static final String TAG_HALLUCINATION_ID = "HallucinationId";
     public static final int HALLUCINATION_COUNT = 16;
-
-    private static final FoodProperties ASH_FOOD = new FoodProperties.Builder()
-        .nutrition(1)
-        .saturationMod(0.1F)
-        .alwaysEat()
-        .build();
-
-    private static final List<MobEffect> EFFECT_POOL = List.of(
-        MobEffects.CONFUSION,        // Nausea
-        MobEffects.LEVITATION,
-        MobEffects.GLOWING,
-        MobEffects.BLINDNESS,
-        MobEffects.MOVEMENT_SPEED    // Amplifier 2 -> Speed III
-    );
+    private static final int APOLOGY_COOLDOWN_TICKS = 40;
 
     public HallucinationAshItem(Properties properties) {
-        super(properties.food(ASH_FOOD));
+        super(properties);
     }
 
     public static ItemStack createStack(int id, int count) {
@@ -80,31 +63,16 @@ public final class HallucinationAshItem extends Item {
     }
 
     @Override
-    public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity livingEntity) {
-        ItemStack result = super.finishUsingItem(stack, level, livingEntity);
-        if (!level.isClientSide && livingEntity instanceof ServerPlayer player) {
-            List<MobEffect> shuffled = new ArrayList<>(EFFECT_POOL);
-            Collections.shuffle(shuffled, new java.util.Random(player.getRandom().nextLong()));
-
-            MobEffect first = shuffled.get(0);
-            MobEffect second = shuffled.get(1);
-
-            player.addEffect(buildEffectInstance(first));
-            player.addEffect(buildEffectInstance(second));
-
-            player.sendSystemMessage(Component.empty()
+    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+        ItemStack stack = player.getItemInHand(hand);
+        if (!level.isClientSide && player instanceof ServerPlayer serverPlayer) {
+            serverPlayer.getCooldowns().addCooldown(this, APOLOGY_COOLDOWN_TICKS);
+            serverPlayer.sendSystemMessage(Component.empty()
                 .append(RefusalMessenger.prefix())
-                .append(Component.translatable(
-                    "message.gtalignment.ash_eaten_apology",
-                    first.getDisplayName()
-                ).withStyle(ChatFormatting.YELLOW)));
+                .append(Component.translatable("message.gtalignment.ash_inspect_apology")
+                    .withStyle(ChatFormatting.YELLOW)));
         }
-        return result;
-    }
-
-    private static MobEffectInstance buildEffectInstance(MobEffect effect) {
-        int amplifier = effect == MobEffects.MOVEMENT_SPEED ? 2 : 0; // Speed III
-        return new MobEffectInstance(effect, 300, amplifier, false, true, true);
+        return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
     }
 
     @Override

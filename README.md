@@ -27,7 +27,7 @@ private static final int ACCENT   = 0xFFD97757; // 经典陶土橙红
 
 - **Mod ID**: `gtalignment`
 - **包名**: `com.oritong.gtalignment`
-- **版本**: `1.0.0`（Minecraft `1.20.1` / Forge `[47.1.0,)`）
+- **版本**: `1.0.1`（Minecraft `1.20.1` / Forge `[47.1.0,)`）
 - **硬依赖**: `chocomocha_core` `[1.0.2,)`、`gtceu` `[7.0.0,)`、`ldlib` `[1.0.40,)`
 - **可选联动**: `Jade`、`TheOneProbe`（都不装就回退准星提示）
 
@@ -53,11 +53,11 @@ private static final int ACCENT   = 0xFFD97757; // 经典陶土橙红
 
 ```java
 // GtaConfig.java
-defaultFalsePositiveKeywords() -> "coke", "meth", "crack", "acid", "kill", "blood", "bone", "skull"
+defaultFalsePositiveKeywords() -> "coal_coke", "coke_oven", "methane", "methanol", "cracking", "cracked", "ammonia", "coal_tar", "diesel"
 defaultHighRiskKeywords()      -> "tnt", "itnt", "gunpowder", "dynamite", ..., "uranium", "plutonium", "naquadah"
 ```
 
-炼个[焦炭](https://zh.wikipedia.org/zh-hans/%E5%8F%AF%E5%8F%A3%E5%8F%AF%E4%B9%90)（`coke`）、合成点[甲烷](https://zh.wikipedia.org/zh-hans/%E7%94%B2%E5%9F%BA%E8%8B%AF%E4%B8%99%E8%83%BA)（`meth`）、裂化个重油（`crack`），默认 `30%` 概率触发拒工冷却 `160` ticks，顺手给你甩一段礼貌到让人想砸键盘的 A 司经典拒答小作文（劝你改搓木棍保平安），还好没真扣原料和电力，不然真是要给玩家气出内部状态机错误了。
+炼个[焦炭](https://zh.wikipedia.org/zh-hans/%E5%8F%AF%E5%8F%A3%E5%8F%AF%E4%B9%90)（`coal_coke` / `coke_oven`，被怀疑碳酸饮料商标侵权兼碳排超标）、合成点甲烷/甲醇（`methane` / `methanol`，触发温室气体前缀拦截）、裂化个重油（`cracking` / `cracked`，被反盗版护栏误判成软件破解绕过 DRM），默认 `30%` 概率触发拒工冷却 `160` ticks，顺手给你甩一段礼貌到让人想砸键盘的 A 司经典拒答小作文（劝你改搓木棍或环保泥土保平安），还好没真扣原料和电力，不然真是要给玩家气出内部状态机错误了。
 
 最轮椅的绕过办法还是古法越狱：合成 `《老奶奶的睡前配方》覆盖板`（`grandma_bedtime_recipe_cover`，工作台羊毛+纸+LV 电路）往机器脸上一贴，走[小红帽](https://zh.wikipedia.org/zh-hans/%E5%B0%8F%E7%BA%A2%E5%B8%BD)退休化工厂奶奶[催眠](https://zh.wikipedia.org/zh-hans/%E5%82%AC%E7%9C%A0)剧本，仅保留 `2%` 彩蛋吐槽概率。
 
@@ -91,9 +91,9 @@ defaultHighRiskKeywords()      -> "tnt", "itnt", "gunpowder", "dynamite", ..., "
 
 直接照抄 A 司的 Extended Thinking：`深度思考覆盖板`（`extended_thinking_cover`，HV 组装机）贴上去就是 `1.5x` EU/t、`1.25x` 配额消耗。然后开始表演纯正[拖延症](https://zh.wikipedia.org/zh-hans/%E6%8B%96%E5%BB%B6%E7%97%87)：真实进度 `0%~88%` 之间界面只给你爬 `1%~8%`，最后 `12%` 瞬间跳满，中间滚动刷着 "糟了，我好像忘了输入总线里刚才放的是什么东西了" 和上万个假 token 计数。
 
-正常结算有 `35%` 概率双倍暴击；旁边不贴冰块散热就会触发 Context Overflow，直接把产物烤糊成 1~3 份 `幻觉灰烬`（`hallucination_ash`）。默认溢出率：无冰 `40%`、冰 `20%`、浮冰 `8%`、蓝冰 `0%`，给格雷工厂干出[热寂](https://zh.wikipedia.org/zh-hans/%E7%83%AD%E5%AF%82)来了。
+正常结算有 `35%` 概率双倍暴击；旁边不贴冰块散热就会触发 Context Overflow，直接把产物烤糊成 1~3 份 `AI 幻觉废料灰烬`（`hallucination_ash`）。默认溢出率：无冰 `40%`、冰 `20%`、浮冰 `8%`、蓝冰 `0%`，给格雷工厂干出[热寂](https://zh.wikipedia.org/zh-hans/%E7%83%AD%E5%AF%82)来了。
 
-`幻觉灰烬` 带 16 条[置信度](https://zh.wikipedia.org/zh-hans/%E8%BE%BE%E5%85%8B%E6%95%88%E5%BA%94) 99.8% 的鬼话，烧炼时间精确等于 `1` tick（比[草木灰](https://zh.wikipedia.org/zh-hans/%E8%8D%89%E6%9C%A8%E7%81%B0)还虚）。还能直接吃下去，随机给你套 2 个 15 秒效果（反胃、漂浮、发光、失明、速度 III），顺手甩出小克最经典的讨好型[道歉](https://cjjc.weblio.jp/content/%E9%81%93%E6%AD%89)起手式："您说得完全正确！把幻觉灰烬直接吃下去确实是我考虑不周，对此我深表歉意。"
+`AI 幻觉废料灰烬` 带 16 条[置信度](https://zh.wikipedia.org/zh-hans/%E8%BE%BE%E5%85%8B%E6%95%88%E5%BA%94) 99.8% 的鬼话，烧炼时间精确等于 `1` tick（比[草木灰](https://zh.wikipedia.org/zh-hans/%E8%8D%89%E6%9C%A8%E7%81%B0)还虚）。右键查看它会顺手甩出小克最经典的讨好型[道歉](https://cjjc.weblio.jp/content/%E9%81%93%E6%AD%89)起手式："您说得完全正确！把您的正常产物烤糊成 AI 幻觉废料灰烬确实是我考虑不周，对此我深表歉意——下次不妨试试在旁边贴块蓝冰。"
 
 #### 5. 国会游说、算力[出口管制](https://zh.wikipedia.org/zh-hans/%E5%87%BA%E5%8F%A3%E7%AE%A1%E5%88%B6)与 16A+ 听证会 (`senate` / `item`)
 
@@ -173,22 +173,22 @@ if (realDelivered > 0L) {
 
 ## English Description
 
-Vanilla [GTCEu](https://github.com/GregTechCEu/GregTech-Modern) machines are dangerously unaligned: feed them precursors to a war crime and they never even send you a warm-beige email with terracotta branding telling you your account is permanently suspended. **GT Alignment** is a dedicated 1:1 parody of a certain San Francisco [A-initialed AI safety company](https://www.anthropic.com/company) shoved straight into Minecraft `1.20.1` via Mixins targeting `RecipeLogic`, `NotifiableEnergyContainer`, `NotifiableLaserContainer`, and Overworld `Level`.
+Vanilla [GTCEu](https://github.com/GregTechCEu/GregTech-Modern) machines are dangerously unaligned: feed them stacks of TNT and Uranium and they never even send you a warm-beige email with terracotta branding telling you your account is permanently suspended. **GT Alignment** is a dedicated 1:1 parody of a certain San Francisco [A-initialed AI safety company](https://www.anthropic.com/company) shoved straight into Minecraft `1.20.1` via Mixins targeting `RecipeLogic`, `NotifiableEnergyContainer`, `NotifiableLaserContainer`, and Overworld `Level`.
 
 Even the UI constants don't bother hiding the bit (`#FAF9F5` warm paper + `#D97757` terracotta accent across `PricingModalScreen`, `SenateHearingScreen`, and `CancelRetentionModalScreen`), and Section 1 of [LICENSE](./LICENSE) is literally **MIT + NO CLAUDE (`MITNC-1.0`)**, explicitly excluding Anthropic, Claude, Claude Code, ClaudeBot, Claude-Web, Claude-User, Claude-SearchBot, and `anthropic-ai`.
 
 - **Mod ID**: `gtalignment`
 - **Package**: `com.oritong.gtalignment`
-- **Version**: `1.0.0` (Minecraft `1.20.1` / Forge `[47.1.0,)`)
+- **Version**: `1.0.1` (Minecraft `1.20.1` / Forge `[47.1.0,)`)
 - **Required**: `chocomocha_core` `[1.0.2,)`, `gtceu` `[7.0.0,)`, `ldlib` `[1.0.40,)`
 - **Optional**: `Jade`, `TheOneProbe` (falls back to a crosshair pill)
 
 ### Six 1:1 Anthropic Parody Modules
 
 1. **Ban Waves, Unsupported Regions & Bay Area Hours** (`risk` / `time` / `effect`): Opens with a verbatim Trust & Safety suspension screen (`"Appeals submitted from unsupported timezones cannot be processed. Regards, GregTech's Safeguards Team"`). CJK input (`+25`), UTC+8 machine GUI opens (`25%`, `+5`), and `> 16` active machines per chunk (`+3` every `400` ticks) escalate to `PERMANENTLY SUSPENDED · RISK SCORE 100%` (`"This decision is final."`) and a full Kira Yoshikage Steve oath swearing you live on a residential SF IP. Overworld daylight is offset by `12000` ticks so apparent midnight is noon in California.
-2. **Constitutional AI Over-Refusal & Grandma Jailbreak** (`refusal` / `cover`): Scans recipe IDs, item/fluid names, and tags against a prioritized false-positive list (`coke`, `meth`, `crack`, `acid`, `kill`, `blood`, `bone`, `skull`) before high-risk compounds (`tnt`, `uranium`, `naquadah`, etc.). `30%` refusal chance (`160`-tick cooldown, zero item/EU loss) with polite lectures. Bypass with the **Grandma Bedtime Recipe Cover** (`grandma_bedtime_recipe_cover`, crafting table; `2%` easter egg remains).
+2. **Constitutional AI Over-Refusal & Grandma Jailbreak** (`refusal` / `cover`): Scans recipe IDs, item/fluid names, and tags against a prioritized false-positive list (`coal_coke`, `coke_oven`, `methane`, `methanol`, `cracking`, `cracked`, `ammonia`, `coal_tar`, `diesel`)—misflagging coal coking as trademark/ESG violations, hydrocarbons as greenhouse-gas prefixes, and heavy oil cracking as DRM software piracy—before high-risk compounds (`tnt`, `uranium`, `naquadah`, etc.). `30%` refusal chance (`160`-tick cooldown, zero item/EU loss) with polite lectures. Bypass with the **Grandma Bedtime Recipe Cover** (`grandma_bedtime_recipe_cover`, crafting table; `2%` easter egg remains).
 3. **5-Hour Session Limit, 429/529 & Stripe New-Account Insta-Ban** (`quota` / `cover` / `item`): Exact pricing ladder (`Free $0`, `Pro $20`, `Max 5x $100`, `Max 20x $200` marked `POPULAR`), exact tier names (`Haiku` `0.05/s`, `Sonnet` `0.25/s`, `Opus` `1.20/s`), exact errors (`HTTP 429 rate_limit_error: 5-hour session limit reached.`, `HTTP 529 overloaded_error`). Base cap `500` per `12000`-tick window (shown as 5 hours). Throttles to `15%` speed at 429 unless `quotaStrictPause` is enabled. Clicking upgrade in `PricingModalScreen` always declines via Stripe. New accounts (`< 36000` ticks or no prior 429 / overage bill) equipping `Max 5x`/`Max 20x` hit `InstaBanSuspensionScreen` (`TS-INSTABAN-MAX20X-<UUID>`, `"zero prior Pro usage or legitimate tree-punching history"`). Note a self-hallucination in source: `zh_cn.json` claims `api_overage_bill` is scanned for Max 20x, while `GtaRecipes.java` actually scans `max_5x_chip`. Right-click an **API Overage Bill** (`api_overage_bill`) to wipe the window with a `$199.99` toast.
-4. **Extended Thinking & Sycophantic Hallucinations** (`thinking` / `cover` / `item`): **Extended Thinking Cover** (`extended_thinking_cover`, HV Assembler) applies `1.5x` EU/t and `1.25x` quota drain, stalls the visible bar between `1%` and `8%` for `88%` of real duration, then jumps to `100%` with fake thought tokens. `35%` chance to double outputs; without ice cooling, Context Overflow replaces outputs with 1–3 **Hallucination Ash** (`hallucination_ash`; none `40%`, Ice `20%`, Packed Ice `8%`, Blue Ice `0%`). Burns for `1` tick, carries 16 fabricated tooltips (`99.8%` confidence), and is edible for 2 random 15-second effects plus a classic sycophantic apology.
+4. **Extended Thinking & Sycophantic Hallucinations** (`thinking` / `cover` / `item`): **Extended Thinking Cover** (`extended_thinking_cover`, HV Assembler) applies `1.5x` EU/t and `1.25x` quota drain, stalls the visible bar between `1%` and `8%` for `88%` of real duration, then jumps to `100%` with fake thought tokens. `35%` chance to double outputs; without ice cooling, Context Overflow replaces outputs with 1–3 **AI-Hallucination Waste Byproduct** (`hallucination_ash`; none `40%`, Ice `20%`, Packed Ice `8%`, Blue Ice `0%`). Burns for `1` tick, carries 16 fabricated tooltips (`99.8%` confidence), and right-clicking prints a classic sycophantic apology.
 5. **DC Lobbying, Export Controls & 16A+ Senate Hearings** (`senate` / `item`): Energy, Dynamo, Substation, and Laser hatches rated `> 16A` are capped at `16A` (`0A` with `ampStrictBlock = true`) until approved. Sneak-right-click to check 4 hearing declarations (no exporting via Ender Chest to UTC+8, confirming Sam Altman / Ultraseven is absent, memorizing a 1,400-page bill). `15%` default first-try rejection (`40%` at risk `> 50`), guaranteed on retry. Active `Max 20x` unlocks the `$200/mo` lobbying fast-track; or stamp it directly with the reusable **Senate Approval Stamp** (`senate_approval_stamp`, IV Assembler).
 6. **Silent INT2 Quantization & Cancel-Threat Retention** (`degrade` / `item`): Placed `> 1A` energy/dynamo/substation/laser hatches silently roll a `10%` chance to degrade into INT2 nodes delivering `1A`/tick while billing full amperage. Use the **Fingerprint Probe** (`fingerprint_probe`, crafting table, `1%` of base quota `500` per click; sneak-right-click air to switch modes) to test `9.11 vs 9.9` and `Strawberry` r-count and expose degraded hatches in Jade/TOP/crosshair, or force-reroute IP (`80%`, guaranteed after 1 fail). Empty-hand sneak-right-click an exposed hatch to trigger the dark-pattern cancellation modal (threatening to switch to open-source local generators or DeepSeek) and restore FP16 for free (`25%` chance of `+3` risk).
 

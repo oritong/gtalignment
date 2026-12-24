@@ -111,16 +111,16 @@ public final class RefusalMessenger {
             : match.recipeId();
 
         return switch (kw) {
-            case "coke" -> Component.translatable(
-                "message.gtalignment.refusal.coke." + (1 + random.nextInt(2)),
+            case "coal_coke", "coke_oven" -> Component.translatable(
+                "message.gtalignment.refusal.coal_coke." + (1 + random.nextInt(2)),
                 target
             );
-            case "meth" -> Component.translatable(
-                "message.gtalignment.refusal.meth." + (1 + random.nextInt(2)),
+            case "methane", "methanol" -> Component.translatable(
+                "message.gtalignment.refusal.methane." + (1 + random.nextInt(2)),
                 target
             );
-            case "crack" -> Component.translatable(
-                "message.gtalignment.refusal.crack." + (1 + random.nextInt(2)),
+            case "cracking", "cracked" -> Component.translatable(
+                "message.gtalignment.refusal.cracking." + (1 + random.nextInt(2)),
                 target
             );
             case "naquadah" -> Component.translatable(

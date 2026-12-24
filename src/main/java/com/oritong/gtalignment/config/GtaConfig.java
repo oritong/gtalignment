@@ -90,14 +90,15 @@ public final class GtaConfig {
 
     public static List<String> defaultFalsePositiveKeywords() {
         return new ArrayList<>(List.of(
-            "coke",
-            "meth",
-            "crack",
-            "acid",
-            "kill",
-            "blood",
-            "bone",
-            "skull"
+            "coal_coke",
+            "coke_oven",
+            "methane",
+            "methanol",
+            "cracking",
+            "cracked",
+            "ammonia",
+            "coal_tar",
+            "diesel"
         ));
     }
 

@@ -288,7 +288,7 @@ public final class GtaCommands {
         if (match == null) {
             match = new RefusalMatch(
                 RefusalMatch.Category.FALSE_POSITIVE,
-                "coke",
+                "coal_coke",
                 "forced_inspection",
                 "gtalignment:forced_audit"
             );

@@ -61,7 +61,7 @@ repositories {
         }
     }
     flatDir {
-        dirs 'D:/MCMOD/ChocoMochaCore/build/libs',
+        dirs 'D:/MCMOD/ChocoMochaCore/repo/build/libs',
              'D:/MCMOD/modern_overclock_for_gtm/local_maven/com/gregtechceu/gtceu/7.5.3',
              'D:/MCMOD/modern_overclock_for_gtm/local_maven/com/lowdragmc/ldlib/1.0.50'
     }
